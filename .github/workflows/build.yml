@@ -44,7 +44,7 @@ jobs:
           CARGO_PROFILE_RELEASE_LTO: true
         run: cargo build --release --target ${{ inputs.target }}
       - name: Rename binary
-        run: cp target/release/${{ inputs.target }}/${{ inputs.name }} ${{ inputs.name }}-${{ inputs.target }}
+        run: cp target/${{ inputs.target }}/release/${{ inputs.name }} ${{ inputs.name }}-${{ inputs.target }}
       - name: Upload release
         uses: softprops/action-gh-release@v2.4.2
         with:
