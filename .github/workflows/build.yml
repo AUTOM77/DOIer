@@ -32,8 +32,10 @@ jobs:
           submodules: 'recursive'
       - uses: Swatinem/rust-cache@v2
       - uses: dtolnay/rust-toolchain@nightly
-      - name: Install target
-        run: rustup target add ${{ inputs.target }}
+      - name: Install cross-compilation tools
+        uses: taiki-e/setup-cross-toolchain-action@v1.32.1
+        with:
+          target: ${{ inputs.target }}
       - run: echo "RUSTFLAGS=${RUSTFLAGS} -C target-feature=+crt-static" >> "${GITHUB_ENV}"
         if: endsWith(inputs.target, 'windows-msvc')
       - name: Build release
