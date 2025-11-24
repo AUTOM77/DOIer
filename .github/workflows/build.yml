@@ -27,7 +27,7 @@ jobs:
   cross-build:
     runs-on: ${{ inputs.platform }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
         with:
           submodules: 'recursive'
       - uses: Swatinem/rust-cache@v2
